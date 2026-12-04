@@ -1,0 +1,9 @@
+unit: admin-dashboard
+bindings:
+  - type: route-declaration
+    name: "/admin/dashboard"
+    source_loc: admin-frontend/src/App.jsx:31
+    target: "DashboardPage"
+    must_appear_in_target: true
+    notes: "Rendered inside AdminLayout."
+runtime_config: []

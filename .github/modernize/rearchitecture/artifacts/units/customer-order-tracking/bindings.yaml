@@ -1,0 +1,9 @@
+unit: customer-order-tracking
+bindings:
+  - type: convention
+    name: "activePage track branch"
+    source_loc: frontend/src/App.jsx:108
+    target: "frontend/src/pages/OrderTrackingPage.jsx"
+    must_appear_in_target: true
+    notes: "Tracking is entered from footer, confirmation, or initial order number."
+runtime_config: []

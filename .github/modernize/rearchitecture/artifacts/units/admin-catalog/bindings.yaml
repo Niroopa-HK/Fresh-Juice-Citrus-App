@@ -1,0 +1,15 @@
+unit: admin-catalog
+bindings:
+  - type: route-declaration
+    name: "/admin/products"
+    source_loc: admin-frontend/src/App.jsx:32
+    target: "ProductsPage"
+    must_appear_in_target: true
+    notes: "Protected catalog CRUD route."
+  - type: route-declaration
+    name: "/admin/categories"
+    source_loc: admin-frontend/src/App.jsx:33
+    target: "CategoriesPage"
+    must_appear_in_target: true
+    notes: "Protected category CRUD route."
+runtime_config: []

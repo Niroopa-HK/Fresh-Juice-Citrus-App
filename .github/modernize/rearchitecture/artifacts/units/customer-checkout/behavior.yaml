@@ -1,0 +1,26 @@
+unit: customer-checkout
+side_effects:
+  - source_loc: frontend/src/pages/CheckoutPage.jsx:86
+    effect: "Posts the checkout payload to create an order and forwards the returned order to confirmation."
+    must_preserve: true
+  - source_loc: frontend/src/context/CartContext.jsx:20
+    effect: "Persists cart contents in localStorage."
+    must_preserve: true
+branches:
+  - source_loc: frontend/src/pages/CheckoutPage.jsx:219
+    condition: "order type is DELIVERY or STORE_PICKUP"
+    behavior: "Collects delivery fields for delivery or uses pickup flow."
+    must_preserve: true
+error_paths:
+  - source_loc: frontend/src/pages/CheckoutPage.jsx:86
+    trigger: "Order API rejects the request"
+    outcome: "Checkout stays active and displays the submission error."
+    contract: "No confirmation transition on failed create."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: frontend/src/pages/CheckoutPage.jsx:86
+    scope: "Single order POST request"
+    isolation: "browser event loop"
+    must_preserve: true

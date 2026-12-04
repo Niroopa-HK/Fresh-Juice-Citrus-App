@@ -1,0 +1,7 @@
+unit: customer-storefront
+commit: false
+candidate_splits:
+  - id: frontend/src/App.jsx:14-120
+    drivers: [concern_split, lifecycle_split]
+    rationale: "Root navigation, initial catalog loading, checkout transitions, tracking transitions, and modal state are concentrated in one component."
+    source_slice: {file: frontend/src/App.jsx, lines: [14, 120]}

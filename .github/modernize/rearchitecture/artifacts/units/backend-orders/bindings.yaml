@@ -1,0 +1,15 @@
+unit: backend-orders
+bindings:
+  - type: annotation
+    name: "@RestController + @RequestMapping('/api/orders')"
+    source_loc: backend/src/main/java/com/freshjuice/controller/OrderController.java:13
+    target: "OrderController"
+    must_appear_in_target: true
+    notes: "Order REST route group."
+  - type: annotation
+    name: "@Transactional createOrder"
+    source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:39
+    target: "OrderService.createOrder"
+    must_appear_in_target: true
+    notes: "Preserves atomic order aggregate creation."
+runtime_config: []

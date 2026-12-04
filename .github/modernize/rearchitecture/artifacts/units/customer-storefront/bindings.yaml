@@ -1,0 +1,9 @@
+unit: customer-storefront
+bindings:
+  - type: convention
+    name: "React root App component"
+    source_loc: frontend/src/App.jsx:14
+    target: "frontend/src/main.jsx"
+    must_appear_in_target: true
+    notes: "Owns customer page state and shared providers."
+runtime_config: []

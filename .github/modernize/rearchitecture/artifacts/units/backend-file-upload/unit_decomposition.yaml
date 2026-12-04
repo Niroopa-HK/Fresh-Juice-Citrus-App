@@ -1,0 +1,7 @@
+unit: backend-file-upload
+commit: false
+candidate_splits:
+  - id: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:23-65
+    drivers: [concern_split, nfr_split]
+    rationale: "Directory initialization, filename normalization, file persistence, and URL construction have separate operational concerns."
+    source_slice: {file: backend/src/main/java/com/freshjuice/controller/FileUploadController.java, lines: [23, 65]}

@@ -1,0 +1,27 @@
+unit: admin-portal-auth
+side_effects:
+  - source_loc: admin-frontend/src/context/AuthContext.jsx:30
+    effect: "Persists successful admin authentication in localStorage."
+    must_preserve: true
+branches:
+  - source_loc: admin-frontend/src/context/AuthContext.jsx:24
+    condition: "login response role is not ADMIN/ROLE_ADMIN"
+    behavior: "Rejects entry to the portal."
+    must_preserve: true
+  - source_loc: admin-frontend/src/components/ProtectedRoute.jsx:5
+    condition: "not authenticated"
+    behavior: "Redirects to /admin/login."
+    must_preserve: true
+error_paths:
+  - source_loc: admin-frontend/src/context/AuthContext.jsx:34
+    trigger: "Login API failure or unsuccessful response"
+    outcome: "Propagates an authentication error and clears loading state."
+    contract: "Login page displays error."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: admin-frontend/src/context/AuthContext.jsx:16
+    scope: "Admin login request"
+    isolation: "browser event loop"
+    must_preserve: true

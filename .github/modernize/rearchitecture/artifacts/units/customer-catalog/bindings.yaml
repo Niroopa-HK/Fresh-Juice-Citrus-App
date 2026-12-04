@@ -1,0 +1,9 @@
+unit: customer-catalog
+bindings:
+  - type: convention
+    name: "activePage menu branch"
+    source_loc: frontend/src/App.jsx:81
+    target: "frontend/src/pages/MenuPage.jsx"
+    must_appear_in_target: true
+    notes: "Catalog is rendered as a branch of the customer app state machine."
+runtime_config: []

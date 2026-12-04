@@ -1,0 +1,21 @@
+unit: backend-auth
+side_effects:
+  - source_loc: backend/src/main/java/com/freshjuice/service/AuthTokenService.java:47
+    effect: "Stores generated token and identity in a process-local concurrent map."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/service/UserService.java:48
+    effect: "Registers a user with ROLE_CUSTOMER."
+    must_preserve: true
+branches:
+  - source_loc: backend/src/main/java/com/freshjuice/service/UserService.java:22
+    condition: "credentials missing, account missing, or password mismatch"
+    behavior: "Returns failure AuthResponse."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: backend/src/main/java/com/freshjuice/service/AuthTokenService.java:45
+    scope: "Concurrent token map operations"
+    isolation: "ConcurrentHashMap"
+    must_preserve: true

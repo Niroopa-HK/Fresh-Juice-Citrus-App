@@ -1,0 +1,283 @@
+units:
+  - name: customer-storefront
+    trigger: page
+    trigger_detail: "frontend/src/App.jsx activePage=home"
+    source_anchors:
+      - path: frontend/src/App.jsx
+        line: 14
+      - path: frontend/src/pages/Home.jsx
+        line: 8
+    exported_signature:
+      - method: "React App() -> JSX"
+        source_loc: frontend/src/App.jsx:14
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: customer-catalog
+        via: "onCustomize and setActivePage('menu')"
+    shared_refs:
+      - module: customer-api-client
+        used_fields: [request, getCategories, getProducts]
+  - name: customer-catalog
+    trigger: page
+    trigger_detail: "frontend/src/App.jsx activePage=menu"
+    source_anchors:
+      - path: frontend/src/pages/MenuPage.jsx
+        line: 10
+      - path: frontend/src/components/ProductCard.jsx
+        line: 5
+    exported_signature:
+      - method: "ProductCard({product,onCustomize}) -> JSX"
+        source_loc: frontend/src/components/ProductCard.jsx:5
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: customer-checkout
+        via: "CartContext addToCart and checkout navigation"
+    shared_refs:
+      - module: customer-api-client
+        used_fields: [request, getProducts]
+  - name: customer-checkout
+    trigger: page
+    trigger_detail: "frontend/src/App.jsx activePage=checkout; POST /api/orders"
+    source_anchors:
+      - path: frontend/src/pages/CheckoutPage.jsx
+        line: 6
+      - path: frontend/src/context/CartContext.jsx
+        line: 4
+    exported_signature:
+      - method: "CheckoutPage({setActivePage,onOrderPlaced}) -> JSX"
+        source_loc: frontend/src/pages/CheckoutPage.jsx:6
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-orders
+        via: "api.createOrder"
+    shared_refs:
+      - module: customer-api-client
+        used_fields: [request, createOrder]
+  - name: customer-order-tracking
+    trigger: page
+    trigger_detail: "frontend/src/App.jsx activePage=track"
+    source_anchors:
+      - path: frontend/src/pages/OrderTrackingPage.jsx
+        line: 14
+      - path: frontend/src/pages/OrderConfirmationPage.jsx
+        line: 4
+    exported_signature:
+      - method: "OrderTrackingPage({initialOrderNumber,setActivePage}) -> JSX"
+        source_loc: frontend/src/pages/OrderTrackingPage.jsx:14
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-orders
+        via: "getOrderByNumber and getOrdersByPhone"
+    shared_refs:
+      - module: customer-api-client
+        used_fields: [request]
+  - name: customer-admin-legacy
+    trigger: page
+    trigger_detail: "frontend/src/App.jsx activePage=admin"
+    source_anchors:
+      - path: frontend/src/pages/AdminPage.jsx
+        line: 19
+    exported_signature:
+      - method: "AdminPage({onRefreshData}) -> JSX"
+        source_loc: frontend/src/pages/AdminPage.jsx:19
+        stability: may_change
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-auth
+        via: "api.login"
+      - unit: backend-catalog
+        via: "product/category management API calls"
+      - unit: backend-orders
+        via: "order listing/status API calls"
+    shared_refs:
+      - module: customer-api-client
+        used_fields: [request, login]
+  - name: admin-portal-auth
+    trigger: page
+    trigger_detail: "admin-frontend /admin/login"
+    source_anchors:
+      - path: admin-frontend/src/pages/AdminLoginPage.jsx
+        line: 8
+      - path: admin-frontend/src/context/AuthContext.jsx
+        line: 5
+    exported_signature:
+      - method: "AuthProvider({children}) -> JSX"
+        source_loc: admin-frontend/src/context/AuthContext.jsx:5
+        stability: frozen
+    dynamic_entrypoints:
+      - target: admin-frontend/src/components/ProtectedRoute.jsx
+        mechanism: convention
+        source_loc: admin-frontend/src/App.jsx:22
+    depends_on:
+      - unit: backend-auth
+        via: "adminApi.login"
+    shared_refs:
+      - module: admin-api-client
+        used_fields: [apiClient, login]
+  - name: admin-dashboard
+    trigger: page
+    trigger_detail: "admin-frontend /admin/dashboard"
+    source_anchors:
+      - path: admin-frontend/src/pages/DashboardPage.jsx
+        line: 20
+      - path: admin-frontend/src/components/AdminLayout.jsx
+        line: 1
+    exported_signature:
+      - method: "DashboardPage() -> JSX"
+        source_loc: admin-frontend/src/pages/DashboardPage.jsx:20
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-catalog
+        via: "adminApi product/category reads"
+      - unit: backend-orders
+        via: "adminApi.getAllOrders"
+    shared_refs:
+      - module: admin-api-client
+        used_fields: [apiClient, getAllProducts, getAllCategories, getAllOrders]
+  - name: admin-catalog
+    trigger: page
+    trigger_detail: "admin-frontend /admin/products and /admin/categories"
+    source_anchors:
+      - path: admin-frontend/src/pages/ProductsPage.jsx
+        line: 22
+      - path: admin-frontend/src/pages/CategoriesPage.jsx
+        line: 16
+    exported_signature:
+      - method: "ProductsPage() -> JSX"
+        source_loc: admin-frontend/src/pages/ProductsPage.jsx:22
+        stability: frozen
+      - method: "CategoriesPage() -> JSX"
+        source_loc: admin-frontend/src/pages/CategoriesPage.jsx:16
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-catalog
+        via: "adminApi catalog CRUD and uploadImage"
+      - unit: backend-file-upload
+        via: "adminApi.uploadImage"
+    shared_refs:
+      - module: admin-api-client
+        used_fields: [apiClient, getAllProducts, getAllCategories]
+  - name: admin-order-operations
+    trigger: page
+    trigger_detail: "admin-frontend /admin/orders"
+    source_anchors:
+      - path: admin-frontend/src/pages/OrdersPage.jsx
+        line: 31
+    exported_signature:
+      - method: "OrdersPage() -> JSX"
+        source_loc: admin-frontend/src/pages/OrdersPage.jsx:31
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-orders
+        via: "adminApi.getAllOrders and updateOrderStatus"
+    shared_refs:
+      - module: admin-api-client
+        used_fields: [apiClient, getAllOrders]
+  - name: backend-auth
+    trigger: api
+    trigger_detail: "POST /api/auth/login; POST /api/auth/register"
+    source_anchors:
+      - path: backend/src/main/java/com/freshjuice/controller/AuthController.java
+        line: 10
+      - path: backend/src/main/java/com/freshjuice/service/UserService.java
+        line: 12
+      - path: backend/src/main/java/com/freshjuice/service/AuthTokenService.java
+        line: 10
+    exported_signature:
+      - method: "POST /api/auth/login -> AuthResponse"
+        source_loc: backend/src/main/java/com/freshjuice/controller/AuthController.java:21
+        stability: frozen
+      - method: "POST /api/auth/register -> AuthResponse"
+        source_loc: backend/src/main/java/com/freshjuice/controller/AuthController.java:30
+        stability: frozen
+    dynamic_entrypoints:
+      - target: com.freshjuice.service.AuthTokenService
+        mechanism: di
+        source_loc: backend/src/main/java/com/freshjuice/service/AuthTokenService.java:10
+    depends_on: []
+    shared_refs: []
+  - name: backend-catalog
+    trigger: api
+    trigger_detail: "/api/products and /api/categories"
+    source_anchors:
+      - path: backend/src/main/java/com/freshjuice/controller/ProductController.java
+        line: 14
+      - path: backend/src/main/java/com/freshjuice/controller/CategoryController.java
+        line: 10
+      - path: backend/src/main/java/com/freshjuice/service/ProductService.java
+        line: 14
+    exported_signature:
+      - method: "Product and Category REST resources -> JSON entities"
+        source_loc: backend/src/main/java/com/freshjuice/controller/ProductController.java:25
+        stability: frozen
+    dynamic_entrypoints:
+      - target: com.freshjuice.config.AdminAuthInterceptor
+        mechanism: annotation-scan
+        source_loc: backend/src/main/java/com/freshjuice/config/AdminAuthInterceptor.java:10
+    depends_on:
+      - unit: backend-auth
+        via: "AdminAuthInterceptor/AuthTokenService"
+    shared_refs:
+      - module: backend-rest-configuration
+        used_fields: [addCorsMappings, addInterceptors, addResourceHandlers]
+  - name: backend-orders
+    trigger: api
+    trigger_detail: "/api/orders"
+    source_anchors:
+      - path: backend/src/main/java/com/freshjuice/controller/OrderController.java
+        line: 13
+      - path: backend/src/main/java/com/freshjuice/service/OrderService.java
+        line: 23
+    exported_signature:
+      - method: "POST /api/orders -> Order"
+        source_loc: backend/src/main/java/com/freshjuice/controller/OrderController.java:24
+        stability: frozen
+      - method: "PATCH /api/orders/{id}/status -> Order"
+        source_loc: backend/src/main/java/com/freshjuice/controller/OrderController.java:62
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: backend-auth
+        via: "AdminAuthInterceptor for admin list/status operations"
+    shared_refs:
+      - module: backend-rest-configuration
+        used_fields: [addCorsMappings, addInterceptors, addResourceHandlers]
+  - name: backend-cart
+    trigger: api
+    trigger_detail: "/api/cart"
+    source_anchors:
+      - path: backend/src/main/java/com/freshjuice/controller/CartController.java
+        line: 11
+      - path: backend/src/main/java/com/freshjuice/service/CartService.java
+        line: 13
+    exported_signature:
+      - method: "Cart REST resources -> CartItem JSON"
+        source_loc: backend/src/main/java/com/freshjuice/controller/CartController.java:22
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: backend-rest-configuration
+        used_fields: [addCorsMappings, addInterceptors, addResourceHandlers]
+  - name: backend-file-upload
+    trigger: api
+    trigger_detail: "POST /api/upload"
+    source_anchors:
+      - path: backend/src/main/java/com/freshjuice/controller/FileUploadController.java
+        line: 19
+    exported_signature:
+      - method: "POST /api/upload multipart file -> {url,filename}"
+        source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:36
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: backend-rest-configuration
+        used_fields: [addCorsMappings, addInterceptors, addResourceHandlers]

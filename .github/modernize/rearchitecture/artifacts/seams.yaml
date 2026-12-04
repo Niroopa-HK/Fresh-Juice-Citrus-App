@@ -1,0 +1,17 @@
+seams:
+  - id: backend/src/main/java/com/freshjuice/controller/ProductController.java:14
+    description: "Customer and admin frontends consume the same Spring REST API."
+    source: inferred
+    cut_between:
+      migrated_side: customer-catalog
+      frozen_side: backend-catalog
+    protocol_shift: null
+    frozen_side_rule: "backend-catalog API routes and JSON field names MUST NOT be changed without coordinated client updates."
+  - id: backend/src/main/java/com/freshjuice/controller/OrderController.java:13
+    description: "Both customer checkout/tracking and admin order operations depend on the order API."
+    source: inferred
+    cut_between:
+      migrated_side: customer-checkout
+      frozen_side: backend-orders
+    protocol_shift: null
+    frozen_side_rule: "backend-orders request/response semantics MUST remain stable while either frontend changes."

@@ -1,0 +1,22 @@
+unit: customer-catalog
+side_effects:
+  - source_loc: frontend/src/pages/MenuPage.jsx:178
+    effect: "Opens product customization before adding a product to the cart."
+    must_preserve: true
+branches:
+  - source_loc: frontend/src/pages/MenuPage.jsx:110
+    condition: "filterType is ALL, POPULAR, or BESTSELLER"
+    behavior: "Filters displayed products by selected catalog segment."
+    must_preserve: true
+  - source_loc: frontend/src/pages/MenuPage.jsx:83
+    condition: "search query is non-empty"
+    behavior: "Filters products by search text."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: frontend/src/context/CartContext.jsx:20
+    scope: "local state update and localStorage persistence"
+    isolation: "browser event loop"
+    must_preserve: true

@@ -1,0 +1,15 @@
+unit: backend-auth
+bindings:
+  - type: annotation
+    name: "@RestController + @RequestMapping('/api/auth')"
+    source_loc: backend/src/main/java/com/freshjuice/controller/AuthController.java:10
+    target: "AuthController"
+    must_appear_in_target: true
+    notes: "Spring MVC route binding."
+  - type: di-registration
+    name: "@Service"
+    source_loc: backend/src/main/java/com/freshjuice/service/AuthTokenService.java:10
+    target: "AuthTokenService"
+    must_appear_in_target: true
+    notes: "Token service is injected into UserService and interceptor."
+runtime_config: []

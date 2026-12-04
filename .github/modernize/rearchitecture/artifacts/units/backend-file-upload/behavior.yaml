@@ -1,0 +1,26 @@
+unit: backend-file-upload
+side_effects:
+  - source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:23
+    effect: "Creates the process-relative uploads directory when the controller is constructed."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:49
+    effect: "Writes a uniquely named uploaded file to disk."
+    must_preserve: true
+branches:
+  - source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:40
+    condition: "multipart file is empty"
+    behavior: "Returns 400 with an error object."
+    must_preserve: true
+error_paths:
+  - source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:52
+    trigger: "File write fails"
+    outcome: "Returns 500 with a storage error object."
+    contract: "JSON error response."
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:49
+    scope: "One multipart file copy"
+    isolation: "request thread"
+    must_preserve: true

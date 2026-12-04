@@ -1,0 +1,24 @@
+unit: customer-order-tracking
+side_effects: []
+branches:
+  - source_loc: frontend/src/pages/OrderTrackingPage.jsx:27
+    condition: "search term matches an order number or does not"
+    behavior: "Looks up one order by number or a list by phone."
+    must_preserve: true
+  - source_loc: frontend/src/pages/OrderConfirmationPage.jsx:188
+    condition: "user chooses Track Order"
+    behavior: "Transitions to tracking with the placed order number."
+    must_preserve: true
+error_paths:
+  - source_loc: frontend/src/pages/OrderTrackingPage.jsx:27
+    trigger: "Tracking lookup fails or finds no order"
+    outcome: "Displays tracking error/no-result state."
+    contract: "No order detail is rendered."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: frontend/src/pages/OrderTrackingPage.jsx:27
+    scope: "Order lookup request"
+    isolation: "browser event loop"
+    must_preserve: true

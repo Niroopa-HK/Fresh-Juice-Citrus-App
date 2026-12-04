@@ -1,0 +1,22 @@
+user_intent:
+  raw_request: "Understand and document the complete architecture of the winter-arc project."
+  inferred_acceptance:
+    - "Repository structure and runtime boundaries are documented."
+    - "Frontend pages, backend API surfaces, business services, and persistence relationships are traceable."
+  cleanup_required: false
+strategy: minimal_runtime
+runtime_reachable:
+  - frontend/src/main.jsx
+  - admin-frontend/src/main.jsx
+  - backend/src/main/java/com/freshjuice/FreshJuiceBackendApplication.java
+must_rewrite: []
+copy_as_is:
+  - frontend/
+  - admin-frontend/
+  - backend/
+legacy_allowed_to_remain: []
+defer_cleanup:
+  - "No migration or rewrite was requested; implementation workers must not alter source code from this analysis."
+full_rewrite_reason: null
+implementation_rule: >
+  This is an analysis-only boundary. Source anchors document behavior and are not rewrite targets.

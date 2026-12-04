@@ -1,0 +1,7 @@
+unit: customer-checkout
+commit: false
+candidate_splits:
+  - id: frontend/src/pages/CheckoutPage.jsx:6-380
+    drivers: [concern_split, data_ownership_split]
+    rationale: "Customer form validation, delivery/pickup selection, totals, and order submission are combined in one screen."
+    source_slice: {file: frontend/src/pages/CheckoutPage.jsx, lines: [6, 380]}

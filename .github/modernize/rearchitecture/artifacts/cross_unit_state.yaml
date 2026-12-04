@@ -1,0 +1,43 @@
+flows:
+  - name: customer-cart-local-storage
+    medium: static
+    key: freshjuice_cart
+    writer:
+      unit: customer-storefront
+      source_loc: frontend/src/context/CartContext.jsx:20
+    reader:
+      unit: customer-checkout
+      source_loc: frontend/src/context/CartContext.jsx:6
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Add items, reload the browser, and confirm checkout still sees the same cart."
+    notes: "Cart is browser-local; backend cart endpoints are not used by the customer SPA path."
+  - name: admin-session-local-storage
+    medium: static
+    key: freshjuice_admin_user
+    writer:
+      unit: admin-portal-auth
+      source_loc: admin-frontend/src/context/AuthContext.jsx:30
+    reader:
+      unit: admin-dashboard
+      source_loc: admin-frontend/src/context/AuthContext.jsx:9
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Reload an authenticated admin page and verify the protected route remains accessible."
+    notes: "The Axios interceptor also reads this value to attach Authorization and X-Admin-Token."
+  - name: backend-token-registry
+    medium: static
+    key: activeTokens
+    writer:
+      unit: backend-auth
+      source_loc: backend/src/main/java/com/freshjuice/service/AuthTokenService.java:45
+    reader:
+      unit: backend-catalog
+      source_loc: backend/src/main/java/com/freshjuice/config/AdminAuthInterceptor.java:48
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Login as admin, call a protected mutation, restart the backend, and verify token invalidation behavior."
+    notes: "Process-local token state authorizes protected catalog/order operations."

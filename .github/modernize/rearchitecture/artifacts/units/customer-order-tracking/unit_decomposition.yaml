@@ -1,0 +1,7 @@
+unit: customer-order-tracking
+commit: false
+candidate_splits:
+  - id: frontend/src/pages/OrderTrackingPage.jsx:14-190
+    drivers: [concern_split, protocol_split]
+    rationale: "Order-number lookup, phone lookup, status timeline rendering, and result navigation are separate concerns."
+    source_slice: {file: frontend/src/pages/OrderTrackingPage.jsx, lines: [14, 190]}

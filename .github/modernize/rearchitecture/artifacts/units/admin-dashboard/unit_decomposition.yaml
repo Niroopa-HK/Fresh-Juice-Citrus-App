@@ -1,0 +1,7 @@
+unit: admin-dashboard
+commit: false
+candidate_splits:
+  - id: admin-frontend/src/pages/DashboardPage.jsx:20-410
+    drivers: [concern_split, reuse_split]
+    rationale: "Metric aggregation, recent order presentation, popular product presentation, and refresh state are combined."
+    source_slice: {file: admin-frontend/src/pages/DashboardPage.jsx, lines: [20, 410]}

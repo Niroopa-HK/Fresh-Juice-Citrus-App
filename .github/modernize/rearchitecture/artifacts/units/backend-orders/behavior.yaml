@@ -1,0 +1,30 @@
+unit: backend-orders
+side_effects:
+  - source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:40
+    effect: "Creates an order, optional address, and order items, then saves the aggregate."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:148
+    effect: "Updates status and updatedAt."
+    must_preserve: true
+branches:
+  - source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:57
+    condition: "order type is DELIVERY"
+    behavior: "Creates address, stores delivery text, and applies 20.00 delivery fee."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:81
+    condition: "item size is Large or Small"
+    behavior: "Adjusts unit price by +20 or conditional -10."
+    must_preserve: true
+error_paths:
+  - source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:91
+    trigger: "Order item product is missing"
+    outcome: "Throws IllegalArgumentException and order transaction does not complete."
+    contract: "No partial order is intended."
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:39
+    scope: "Order create, address save, item construction, and order save"
+    isolation: "Spring @Transactional default"
+    must_preserve: true

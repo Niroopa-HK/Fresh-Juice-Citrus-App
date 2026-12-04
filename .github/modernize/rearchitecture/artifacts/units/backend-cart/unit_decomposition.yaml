@@ -1,0 +1,7 @@
+unit: backend-cart
+commit: false
+candidate_splits:
+  - id: backend/src/main/java/com/freshjuice/service/CartService.java:24-72
+    drivers: [concern_split, data_ownership_split]
+    rationale: "Session retrieval, merge-key calculation, quantity mutation, and bulk deletion can have separate change boundaries."
+    source_slice: {file: backend/src/main/java/com/freshjuice/service/CartService.java, lines: [24, 72]}

@@ -1,0 +1,23 @@
+unit: admin-dashboard
+side_effects:
+  - source_loc: admin-frontend/src/pages/DashboardPage.jsx:32
+    effect: "Loads products, categories, orders, and popular products for dashboard metrics."
+    must_preserve: true
+branches:
+  - source_loc: admin-frontend/src/pages/DashboardPage.jsx:50
+    condition: "dashboard data is loading or refreshing"
+    behavior: "Displays loading/refreshing states."
+    must_preserve: true
+error_paths:
+  - source_loc: admin-frontend/src/pages/DashboardPage.jsx:32
+    trigger: "Individual dashboard API failure"
+    outcome: "Uses the page's empty fallback for that data source."
+    contract: "Dashboard remains usable where possible."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: admin-frontend/src/pages/DashboardPage.jsx:32
+    scope: "Parallel dashboard reads"
+    isolation: "browser event loop"
+    must_preserve: true

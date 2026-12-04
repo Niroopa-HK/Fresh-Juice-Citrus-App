@@ -1,0 +1,21 @@
+unit: backend-file-upload
+bindings:
+  - type: annotation
+    name: "@RestController + @RequestMapping('/api/upload')"
+    source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:19
+    target: "FileUploadController"
+    must_appear_in_target: true
+    notes: "Multipart upload route."
+  - type: route-declaration
+    name: "/uploads/** resource handler"
+    source_loc: backend/src/main/java/com/freshjuice/config/WebConfig.java:38
+    target: "static upload resource mapping"
+    must_appear_in_target: true
+    notes: "Returned URLs must resolve to stored files."
+runtime_config:
+  - key: "spring.servlet.multipart.max-file-size"
+    source_loc: backend/src/main/resources/application.properties:32
+    source: properties-file
+    default_value: "10MB"
+    must_appear_in_target: true
+    notes: "Maximum individual upload size."

@@ -1,0 +1,26 @@
+unit: customer-admin-legacy
+side_effects:
+  - source_loc: frontend/src/pages/AdminPage.jsx:110
+    effect: "Stores the admin login response in localStorage."
+    must_preserve: true
+  - source_loc: frontend/src/pages/AdminPage.jsx:216
+    effect: "Uploads product images before product save."
+    must_preserve: true
+branches:
+  - source_loc: frontend/src/pages/AdminPage.jsx:23
+    condition: "freshjuice_admin exists"
+    behavior: "Restores the embedded admin session."
+    must_preserve: true
+error_paths:
+  - source_loc: frontend/src/pages/AdminPage.jsx:123
+    trigger: "Logout"
+    outcome: "Clears persisted embedded admin session and returns to public view."
+    contract: "Admin state is removed from browser storage."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: frontend/src/pages/AdminPage.jsx:152
+    scope: "Admin CRUD/upload request"
+    isolation: "browser event loop"
+    must_preserve: true

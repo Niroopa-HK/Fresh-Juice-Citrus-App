@@ -1,0 +1,7 @@
+unit: backend-catalog
+commit: false
+candidate_splits:
+  - id: backend/src/main/java/com/freshjuice/controller/ProductController.java:14-88
+    drivers: [data_ownership_split, change_cadence_split]
+    rationale: "Products and categories are separate API resources with independent CRUD and repository models."
+    source_slice: {file: backend/src/main/java/com/freshjuice/controller/ProductController.java, lines: [14, 88]}

@@ -1,0 +1,7 @@
+unit: admin-order-operations
+commit: false
+candidate_splits:
+  - id: admin-frontend/src/pages/OrdersPage.jsx:31-390
+    drivers: [concern_split, lifecycle_split]
+    rationale: "Order loading/filtering, status mutation, detail modal, and table presentation are coupled in one screen."
+    source_slice: {file: admin-frontend/src/pages/OrdersPage.jsx, lines: [31, 390]}

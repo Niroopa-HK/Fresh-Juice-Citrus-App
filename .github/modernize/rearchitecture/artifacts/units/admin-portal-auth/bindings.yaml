@@ -1,0 +1,15 @@
+unit: admin-portal-auth
+bindings:
+  - type: route-declaration
+    name: "/admin/login"
+    source_loc: admin-frontend/src/App.jsx:19
+    target: "AdminLoginPage"
+    must_appear_in_target: true
+    notes: "Public login route."
+  - type: route-declaration
+    name: "ProtectedRoute"
+    source_loc: admin-frontend/src/App.jsx:24
+    target: "AdminLayout"
+    must_appear_in_target: true
+    notes: "Guards nested admin routes."
+runtime_config: []

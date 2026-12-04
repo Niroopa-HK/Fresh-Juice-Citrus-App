@@ -1,0 +1,23 @@
+unit: admin-order-operations
+side_effects:
+  - source_loc: admin-frontend/src/pages/OrdersPage.jsx:62
+    effect: "Updates an order status through the backend."
+    must_preserve: true
+branches:
+  - source_loc: admin-frontend/src/pages/OrdersPage.jsx:178
+    condition: "active status tab is ALL or a specific status"
+    behavior: "Filters displayed order rows."
+    must_preserve: true
+error_paths:
+  - source_loc: admin-frontend/src/pages/OrdersPage.jsx:62
+    trigger: "Status update fails"
+    outcome: "Displays an error toast and keeps the selected order state."
+    contract: "Failed status update is not silently accepted."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: admin-frontend/src/pages/OrdersPage.jsx:46
+    scope: "Order list read and individual status patch"
+    isolation: "browser event loop"
+    must_preserve: true

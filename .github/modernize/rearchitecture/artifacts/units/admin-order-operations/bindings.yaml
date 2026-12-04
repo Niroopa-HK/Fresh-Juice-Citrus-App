@@ -1,0 +1,9 @@
+unit: admin-order-operations
+bindings:
+  - type: route-declaration
+    name: "/admin/orders"
+    source_loc: admin-frontend/src/App.jsx:34
+    target: "OrdersPage"
+    must_appear_in_target: true
+    notes: "Protected order operations route."
+runtime_config: []

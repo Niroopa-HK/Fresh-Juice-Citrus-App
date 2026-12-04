@@ -1,0 +1,7 @@
+unit: admin-portal-auth
+commit: false
+candidate_splits:
+  - id: admin-frontend/src/context/AuthContext.jsx:5-58
+    drivers: [concern_split, lifecycle_split]
+    rationale: "Session restoration, login mutation, role validation, persistence, and logout are centralized in one context."
+    source_slice: {file: admin-frontend/src/context/AuthContext.jsx, lines: [5, 58]}

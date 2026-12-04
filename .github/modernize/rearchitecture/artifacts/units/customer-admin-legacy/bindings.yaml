@@ -1,0 +1,9 @@
+unit: customer-admin-legacy
+bindings:
+  - type: convention
+    name: "activePage admin branch"
+    source_loc: frontend/src/App.jsx:114
+    target: "frontend/src/pages/AdminPage.jsx"
+    must_appear_in_target: true
+    notes: "Legacy embedded admin surface is distinct from admin-frontend."
+runtime_config: []

@@ -1,0 +1,27 @@
+unit: backend-catalog
+bindings:
+  - type: annotation
+    name: "@RestController + @RequestMapping('/api/products')"
+    source_loc: backend/src/main/java/com/freshjuice/controller/ProductController.java:14
+    target: "ProductController"
+    must_appear_in_target: true
+    notes: "Product route group."
+  - type: annotation
+    name: "@RestController + @RequestMapping('/api/categories')"
+    source_loc: backend/src/main/java/com/freshjuice/controller/CategoryController.java:10
+    target: "CategoryController"
+    must_appear_in_target: true
+    notes: "Category route group."
+  - type: interceptor
+    name: "AdminAuthInterceptor on /api/**"
+    source_loc: backend/src/main/java/com/freshjuice/config/WebConfig.java:32
+    target: "AdminAuthInterceptor"
+    must_appear_in_target: true
+    notes: "Interceptor itself selectively protects admin operations."
+runtime_config:
+  - key: "spring.servlet.multipart.max-file-size"
+    source_loc: backend/src/main/resources/application.properties:32
+    source: properties-file
+    default_value: "10MB"
+    must_appear_in_target: true
+    notes: "Relevant to admin product image workflow."

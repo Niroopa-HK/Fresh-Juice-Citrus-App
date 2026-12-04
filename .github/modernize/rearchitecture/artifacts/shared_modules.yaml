@@ -1,0 +1,54 @@
+modules:
+  - name: backend-rest-configuration
+    kind: config
+    source_loc: backend/src/main/java/com/freshjuice/config/WebConfig.java:12
+    used_by_units: [backend-auth, backend-catalog, backend-orders, backend-cart, backend-file-upload]
+    fields:
+      - name: addCorsMappings
+        type: org.springframework.web.servlet.config.annotation.CorsRegistry
+      - name: addInterceptors
+        type: org.springframework.web.servlet.config.annotation.InterceptorRegistry
+      - name: addResourceHandlers
+        type: org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "One framework configuration object controls cross-origin access, authorization interception, and upload serving."
+  - name: customer-api-client
+    kind: utility
+    source_loc: frontend/src/services/api.js:2
+    used_by_units: [customer-storefront, customer-catalog, customer-checkout, customer-order-tracking, customer-admin-legacy]
+    fields:
+      - name: request
+        type: JavaScript function
+      - name: getCategories
+        type: JavaScript function
+      - name: getProducts
+        type: JavaScript function
+      - name: createOrder
+        type: JavaScript function
+      - name: login
+        type: JavaScript function
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Shared fetch wrapper and API surface used throughout the customer SPA."
+  - name: admin-api-client
+    kind: utility
+    source_loc: admin-frontend/src/services/api.js:3
+    used_by_units: [admin-portal-auth, admin-dashboard, admin-catalog, admin-order-operations]
+    fields:
+      - name: apiClient
+        type: AxiosInstance
+      - name: login
+        type: Axios request function
+      - name: getAllProducts
+        type: Axios request function
+      - name: getAllCategories
+        type: Axios request function
+      - name: getAllOrders
+        type: Axios request function
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Shared Axios client attaches the persisted admin token and normalizes API errors."

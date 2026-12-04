@@ -1,0 +1,30 @@
+unit: backend-catalog
+side_effects:
+  - source_loc: backend/src/main/java/com/freshjuice/service/ProductService.java:56
+    effect: "Creates or updates products through ProductRepository and CategoryRepository."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/service/CategoryService.java:31
+    effect: "Persists category CRUD changes."
+    must_preserve: true
+branches:
+  - source_loc: backend/src/main/java/com/freshjuice/service/ProductService.java:49
+    condition: "search query is null or blank"
+    behavior: "Returns all available products."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/config/AdminAuthInterceptor.java:20
+    condition: "catalog route is an admin mutation or /all"
+    behavior: "Requires a valid admin token; otherwise returns 403 JSON."
+    must_preserve: true
+error_paths:
+  - source_loc: backend/src/main/java/com/freshjuice/service/ProductService.java:58
+    trigger: "Referenced category/product does not exist"
+    outcome: "Throws IllegalArgumentException."
+    contract: "Request fails rather than creating an invalid association."
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: backend/src/main/java/com/freshjuice/service/ProductService.java:56
+    scope: "Repository save operation"
+    isolation: "Spring Data/JPA transaction behavior"
+    must_preserve: true

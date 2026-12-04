@@ -1,0 +1,30 @@
+unit: backend-cart
+side_effects:
+  - source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:28
+    effect: "Creates or increments a session cart item keyed by product and customization."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:70
+    effect: "Deletes all cart items for a session."
+    must_preserve: true
+branches:
+  - source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:36
+    condition: "same product, size, sugar, and ice already exist"
+    behavior: "Increments quantity instead of creating a duplicate row."
+    must_preserve: true
+  - source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:57
+    condition: "new quantity is <= 0"
+    behavior: "Deletes the cart item."
+    must_preserve: true
+error_paths:
+  - source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:29
+    trigger: "Product or cart item does not exist"
+    outcome: "Throws IllegalArgumentException."
+    contract: "Mutation fails."
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:69
+    scope: "Delete all items for session"
+    isolation: "Spring @Transactional default"
+    must_preserve: true

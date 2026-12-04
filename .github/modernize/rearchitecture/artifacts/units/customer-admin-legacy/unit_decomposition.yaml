@@ -1,0 +1,7 @@
+unit: customer-admin-legacy
+commit: false
+candidate_splits:
+  - id: frontend/src/pages/AdminPage.jsx:19-1180
+    drivers: [concern_split, change_cadence_split]
+    rationale: "The embedded admin page combines auth, dashboard data, product CRUD, category CRUD, order operations, and modal forms."
+    source_slice: {file: frontend/src/pages/AdminPage.jsx, lines: [19, 1180]}

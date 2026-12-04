@@ -1,0 +1,11 @@
+unit: admin-catalog
+commit: false
+candidate_splits:
+  - id: admin-frontend/src/pages/ProductsPage.jsx:22-700
+    drivers: [concern_split, change_cadence_split]
+    rationale: "Product list filtering, upload, create/edit form, inline price, availability, and deletion are combined."
+    source_slice: {file: admin-frontend/src/pages/ProductsPage.jsx, lines: [22, 700]}
+  - id: admin-frontend/src/pages/CategoriesPage.jsx:16-380
+    drivers: [data_ownership_split]
+    rationale: "Category CRUD has a separate persistence model and lifecycle from product CRUD."
+    source_slice: {file: admin-frontend/src/pages/CategoriesPage.jsx, lines: [16, 380]}

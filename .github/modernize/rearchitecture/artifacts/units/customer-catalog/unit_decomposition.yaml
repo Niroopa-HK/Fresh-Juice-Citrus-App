@@ -1,0 +1,7 @@
+unit: customer-catalog
+commit: false
+candidate_splits:
+  - id: frontend/src/pages/MenuPage.jsx:10-240
+    drivers: [concern_split, reuse_split]
+    rationale: "Search/filter/category state and product presentation/customization actions can evolve independently."
+    source_slice: {file: frontend/src/pages/MenuPage.jsx, lines: [10, 240]}

@@ -1,0 +1,33 @@
+unit: admin-catalog
+side_effects:
+  - source_loc: admin-frontend/src/pages/ProductsPage.jsx:138
+    effect: "Uploads an image and uses the returned URL in product data."
+    must_preserve: true
+  - source_loc: admin-frontend/src/pages/ProductsPage.jsx:173
+    effect: "Creates or updates products."
+    must_preserve: true
+  - source_loc: admin-frontend/src/pages/CategoriesPage.jsx:97
+    effect: "Creates or updates categories."
+    must_preserve: true
+branches:
+  - source_loc: admin-frontend/src/pages/ProductsPage.jsx:192
+    condition: "availability toggle requested"
+    behavior: "Changes product availability without opening the full edit form."
+    must_preserve: true
+  - source_loc: admin-frontend/src/pages/ProductsPage.jsx:211
+    condition: "inline price update requested"
+    behavior: "Saves a product price patch."
+    must_preserve: true
+error_paths:
+  - source_loc: admin-frontend/src/pages/ProductsPage.jsx:226
+    trigger: "Delete/update/upload API failure"
+    outcome: "Displays a toast/error and leaves current data available."
+    contract: "Failed mutation is not presented as successful."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: admin-frontend/src/pages/ProductsPage.jsx:173
+    scope: "One catalog mutation request"
+    isolation: "browser event loop"
+    must_preserve: true

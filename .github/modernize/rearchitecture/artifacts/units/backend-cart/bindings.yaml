@@ -1,0 +1,15 @@
+unit: backend-cart
+bindings:
+  - type: annotation
+    name: "@RestController + @RequestMapping('/api/cart')"
+    source_loc: backend/src/main/java/com/freshjuice/controller/CartController.java:11
+    target: "CartController"
+    must_appear_in_target: true
+    notes: "Session-scoped cart routes."
+  - type: annotation
+    name: "@Transactional clearCart"
+    source_loc: backend/src/main/java/com/freshjuice/service/CartService.java:69
+    target: "CartService.clearCart"
+    must_appear_in_target: true
+    notes: "Bulk delete transaction."
+runtime_config: []

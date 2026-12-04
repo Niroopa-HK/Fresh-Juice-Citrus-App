@@ -1,0 +1,9 @@
+unit: customer-checkout
+bindings:
+  - type: convention
+    name: "activePage checkout branch"
+    source_loc: frontend/src/App.jsx:93
+    target: "frontend/src/pages/CheckoutPage.jsx"
+    must_appear_in_target: true
+    notes: "Checkout reads CartContext and calls the customer API client."
+runtime_config: []

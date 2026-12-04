@@ -1,0 +1,100 @@
+contracts:
+  - name: authentication
+    unit: backend-auth
+    type: rest
+    stability: frozen
+    source_loc: backend/src/main/java/com/freshjuice/controller/AuthController.java:21
+    contract:
+      method: "POST"
+      path: "/api/auth/login"
+      request: "{email,password}"
+      response: "AuthResponse: success,message,user identity,role,token"
+      error: "400 with AuthResponse failure"
+      auth: "none"
+    target_contract:
+      method: "POST /api/auth/login"
+      notes: "Preserve response fields and failure response shape."
+    semantic_divergence: []
+  - name: catalog-products
+    unit: backend-catalog
+    type: rest
+    stability: frozen
+    source_loc: backend/src/main/java/com/freshjuice/controller/ProductController.java:25
+    contract:
+      method: "GET/POST/PUT/PATCH/DELETE"
+      path: "/api/products and /api/products/{id} variants"
+      request: "ProductDto for writes; price map for price patch"
+      response: "Product entity JSON or list"
+      error: "404 for missing reads; 400 for missing price; interceptor 403 for admin operations"
+      auth: "Admin token for /all and mutation routes"
+    target_contract:
+      method: "Preserve existing product routes and JSON fields"
+      notes: "Available/public reads and admin mutations remain distinguishable."
+    semantic_divergence: []
+  - name: catalog-categories
+    unit: backend-catalog
+    type: rest
+    stability: frozen
+    source_loc: backend/src/main/java/com/freshjuice/controller/CategoryController.java:21
+    contract:
+      method: "GET/POST/PUT/DELETE"
+      path: "/api/categories and /api/categories/{id}"
+      request: "Category entity JSON for writes"
+      response: "Category entity JSON or list"
+      error: "404 for missing update/read; interceptor 403 for /all and mutations"
+      auth: "Admin token for /all and mutation routes"
+    target_contract:
+      method: "Preserve existing category routes and JSON fields"
+      notes: "Public GET returns active categories ordered by display order."
+    semantic_divergence: []
+  - name: orders
+    unit: backend-orders
+    type: rest
+    stability: frozen
+    source_loc: backend/src/main/java/com/freshjuice/controller/OrderController.java:24
+    contract:
+      method: "POST/GET/PATCH"
+      path: "/api/orders, /api/orders/{id}, /number/{orderNumber}, /phone/{phone}, /user/{userId}, /{id}/status"
+      request: "OrderRequest for create; {status} for status patch"
+      response: "Order entity JSON with eager items"
+      error: "400 for blank status; 404 for missing lookup; service IllegalArgumentException for missing product/order"
+      auth: "Admin token for listing all orders and status updates"
+    target_contract:
+      method: "Preserve order creation, lookup, filtering, and status routes"
+      notes: "Create is transactional and supports DELIVERY/STORE_PICKUP."
+    semantic_divergence:
+      - field: "deliveryFee"
+        issue: "Frontend may display a free-delivery threshold, while backend always applies 20.00 for DELIVERY."
+        source_loc: backend/src/main/java/com/freshjuice/service/OrderService.java:66
+  - name: cart
+    unit: backend-cart
+    type: rest
+    stability: must_preserve
+    source_loc: backend/src/main/java/com/freshjuice/controller/CartController.java:22
+    contract:
+      method: "GET/POST/PUT/DELETE"
+      path: "/api/cart/{sessionId} and /api/cart/items/{itemId}"
+      request: "OrderItemDto for add; quantity query parameter for update"
+      response: "CartItem JSON or 204"
+      error: "Service IllegalArgumentException for missing product/item"
+      auth: "none"
+    target_contract:
+      method: "Preserve session-scoped cart routes and customization defaults"
+      notes: "Session id is supplied by caller and is not server-authenticated."
+    semantic_divergence: []
+  - name: file-upload
+    unit: backend-file-upload
+    type: rest
+    stability: frozen
+    source_loc: backend/src/main/java/com/freshjuice/controller/FileUploadController.java:36
+    contract:
+      method: "POST"
+      path: "/api/upload"
+      request: "multipart/form-data file"
+      response: "{url,filename}"
+      error: "400 empty file; 500 storage failure"
+      auth: "none"
+    target_contract:
+      method: "POST multipart /api/upload"
+      notes: "Preserve returned URL and filename fields and /uploads serving."
+    semantic_divergence: []

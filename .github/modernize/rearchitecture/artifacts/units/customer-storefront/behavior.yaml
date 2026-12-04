@@ -1,0 +1,23 @@
+unit: customer-storefront
+side_effects:
+  - source_loc: frontend/src/App.jsx:25
+    effect: "Loads categories, available products, popular products, and best sellers in parallel on mount."
+    must_preserve: true
+branches:
+  - source_loc: frontend/src/App.jsx:68
+    condition: "activePage equals home"
+    behavior: "Renders Home with catalog data and navigation callbacks."
+    must_preserve: true
+error_paths:
+  - source_loc: frontend/src/App.jsx:36
+    trigger: "Initial API request failure"
+    outcome: "Logs the failure; individual API calls fall back to empty arrays."
+    contract: "Storefront remains renderable with empty data."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: frontend/src/App.jsx:25
+    scope: "Promise.all initial catalog reads"
+    isolation: "browser event loop"
+    must_preserve: true
